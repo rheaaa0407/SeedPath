@@ -15,6 +15,7 @@ export type VentureResults = {
   forecasts: Forecasts;
   funding: FundingScore;
   riskLevel: RiskLevel;
+  impactScore: number;
 };
 
 export type SavedVenture = {
@@ -24,6 +25,7 @@ export type SavedVenture = {
   fundingScore: number;
   fundingTips: string[];
   riskLevel: RiskLevel;
+  impactScore: number | null;
 };
 
 const SCENARIOS: Scenario[] = ["best", "normal", "worst"];
@@ -98,7 +100,7 @@ export async function insertVenture(db: SupabaseClient, venture: VentureInput) {
 export async function saveResults(
   admin: SupabaseClient,
   ventureId: string,
-  { plan, forecasts, funding, riskLevel }: VentureResults,
+  { plan, forecasts, funding, riskLevel, impactScore }: VentureResults,
 ) {
   const writes = [
     admin.from("forecasts").insert(
@@ -121,6 +123,7 @@ export async function saveResults(
       funding_score: funding.score,
       funding_tips: funding.checks.filter((c) => !c.passed).map((c) => c.tip),
       risk_level: riskLevel,
+      impact_score: impactScore,
     }),
   ];
   if (plan) {
@@ -182,6 +185,7 @@ export async function getSavedVenture(
     fundingScore: scores.data.funding_score,
     fundingTips: scores.data.funding_tips,
     riskLevel: scores.data.risk_level,
+    impactScore: scores.data.impact_score,
   };
 }
 
