@@ -88,6 +88,17 @@ export function VentureProposal({ saved }: Props) {
         <p className="mt-4 max-w-2xl text-lg leading-relaxed">
           {venture.description}
         </p>
+        
+        <div className="mt-5">
+            <a
+                href={`/api/pdf/${venture.id}`}
+                className="button button-quiet"
+                download
+            >
+                Download proposal (PDF)
+            </a>
+        </div>
+
       </div>
 
       {/* Funding score */}
