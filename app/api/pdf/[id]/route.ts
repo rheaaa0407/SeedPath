@@ -6,8 +6,6 @@ import { getPreferences } from "@/lib/investors";
 import { matchScore } from "@/lib/matching";
 import { generateProposalPdf } from "@/lib/pdf";
 
-export const runtime = "nodejs";
-
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
