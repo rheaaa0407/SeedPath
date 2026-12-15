@@ -1,4 +1,8 @@
 
+import { listVentures, getSavedVenture } from "./ventures";
+import { impactScore } from "./impact";
+import { matchScore } from "./matching";
+import type { RiskLevel } from "./types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Preferences } from "./types";
 import { preferencesSchema } from "./preferences";
@@ -61,4 +65,89 @@ export async function savePreferences(
   if (error) {
     throw new Error(error.message);
   }
+}
+
+
+/** Information required by the investor dashboard. */
+export type DashboardVenture = {
+  id: string;
+  name: string;
+  sector: string;
+  description: string;
+  funding: number;
+  fundingScore: number;
+  impactScore: number;
+  matchScore: number;
+  riskLevel: RiskLevel;
+  matchReasons: string[];
+  status: "reviewing" | "shortlisted" | "declined" | null;
+};
+
+/** Load completed ventures and rank them for an investor. */
+export async function getDashboardVentures(
+  supabase: SupabaseClient,
+  investorId: string,
+  preferences: Preferences,
+): Promise<DashboardVenture[]> {
+  const ventures = await listVentures(supabase);
+
+  const { data: matches, error } = await supabase
+    .from("matches")
+    .select("venture_id, status")
+    .eq("investor_id", investorId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const savedVentures = await Promise.all(
+    ventures.map(({ id }) => getSavedVenture(supabase, id)),
+  );
+
+  const dashboardVentures: DashboardVenture[] = [];
+
+  for (const saved of savedVentures) {
+    // Skip ventures whose results are incomplete.
+    if (!saved) continue;
+
+    const { venture, forecasts, riskLevel } = saved;
+
+    // Older ventures may not have a saved impact score.
+    const impact =
+      saved.impactScore ??
+      impactScore(venture, forecasts).score;
+
+    const match = matchScore(
+      venture,
+      forecasts,
+      riskLevel,
+      preferences,
+    );
+
+    const existingMatch = matches?.find(
+      (item) => item.venture_id === venture.id,
+    );
+
+    dashboardVentures.push({
+      id: venture.id,
+      name: venture.name,
+      sector: venture.sector,
+      description: venture.description,
+      funding: venture.funding,
+      fundingScore: saved.fundingScore,
+      impactScore: impact,
+      matchScore: match.score,
+      riskLevel,
+      matchReasons: match.reasons,
+      status: existingMatch?.status ?? null,
+    });
+  }
+
+  // Highest match score first.
+  return dashboardVentures.sort(
+    (a, b) =>
+      b.matchScore - a.matchScore ||
+      b.fundingScore - a.fundingScore ||
+      a.name.localeCompare(b.name),
+  );
 }
