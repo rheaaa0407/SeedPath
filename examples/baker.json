@@ -1,0 +1,37 @@
+{
+  "venture": {
+    "name": "Aisyah's Celebration Cakes",
+    "sector": "Food and drink",
+    "description": "I bake halal birthday and celebration cakes at home and deliver them in my neighbourhood. Families choose the flavour and design by message and collect or get delivery on the day.",
+    "customers": "Families with young children who want a halal custom cake without paying hotel or mall prices.",
+    "startupCost": 200000,
+    "price": 2000,
+    "unitCost": 800,
+    "monthlySales": 100,
+    "monthlyCosts": 40000,
+    "funding": 300000,
+    "repaymentMonths": 12,
+    "demandProof": "I sold 60 cakes to neighbours and school parents in the last three months, and 25 people are on my waiting list.",
+    "householdIncome": 180000,
+    "jobs": 1,
+    "womenLed": true,
+    "underserved": true,
+    "benefit": "I will hire and train one stay-at-home mother from my block, and give unsold bakes to the community fridge.",
+    "sdgs": [1, 5, 8]
+  },
+  "plan": {
+    "targetCustomer": "Your customers are families with young children who want a halal custom cake for a birthday or celebration. They already ask neighbours and other school parents for recommendations, so they trust someone nearby. They choose you because you are close, you listen to what they want, and you cost less than a hotel or mall bakery.",
+    "risks": [
+      "Orders bunch up around weekends and school holidays. Take bookings ahead of time and set a daily limit you can bake well.",
+      "Your oven is the whole business, so a breakdown stops every order. Keep a repair contact ready and ask a baker friend to be your backup.",
+      "Butter, eggs and flour can get more expensive. Buy staples in bulk with other home bakers and review your price regularly."
+    ],
+    "nextSteps": [
+      "Check the food safety and home business rules that apply to you, and finish any course you need.",
+      "Buy the larger oven and test your best-selling cakes in it before taking more orders.",
+      "Message everyone on your waiting list with a simple menu and open booking dates.",
+      "Train your first helper on packing and decorating.",
+      "Ask happy customers for a photo and a short review you can share with school parents."
+    ]
+  }
+}
