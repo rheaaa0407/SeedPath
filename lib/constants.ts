@@ -31,3 +31,12 @@ export const SDGS = [
   "Peace, justice and strong institutions",
   "Partnerships for the goals",
 ] as const;
+
+/** Social impact criteria investors can select. */
+export const IMPACT_FOCUS = [
+  "Household income improvement",
+  "Job creation",
+  "Women-led or underserved founder",
+  "Community or environmental benefit",
+  "UN Sustainable Development Goals",
+] as const;
