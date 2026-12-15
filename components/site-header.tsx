@@ -15,6 +15,14 @@ export async function SiteHeader() {
             <Link href={HOME_FOR_ROLE[viewer.role]} className="hover:underline">
               {viewer.role === "founder" ? "My proposals" : "Ventures"}
             </Link>
+            {viewer.role === "investor" && (
+              <Link
+                href="/investor/preferences"
+                className="hover:underline"
+              >
+                Preferences
+              </Link>
+            )}
             <LogOutButton />
           </>
         ) : (
