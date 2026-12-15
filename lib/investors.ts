@@ -151,3 +151,59 @@ export async function getDashboardVentures(
       a.name.localeCompare(b.name),
   );
 }
+
+
+export type MatchStatus =
+  | "reviewing"
+  | "shortlisted"
+  | "declined";
+
+/** Retrieve an investor's saved decision for a venture. */
+export async function getMatchStatus(
+  supabase: SupabaseClient,
+  investorId: string,
+  ventureId: string,
+): Promise<MatchStatus | null> {
+  const { data, error } = await supabase
+    .from("matches")
+    .select("status")
+    .eq("investor_id", investorId)
+    .eq("venture_id", ventureId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data?.status ?? null;
+}
+
+/** Save an investor's decision and matching results. */
+export async function saveMatch(
+  supabase: SupabaseClient,
+  investorId: string,
+  ventureId: string,
+  score: number,
+  reasons: string[],
+  status: MatchStatus,
+): Promise<void> {
+  const { error } = await supabase
+    .from("matches")
+    .upsert(
+      {
+        investor_id: investorId,
+        venture_id: ventureId,
+        score,
+        reasons,
+        status,
+        updated_at: new Date().toISOString(),
+      },
+      {
+        onConflict: "investor_id,venture_id",
+      },
+    );
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
