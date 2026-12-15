@@ -1,3 +1,4 @@
+import { getBackupPlan } from "./ai-backup";
 import Groq from "groq-sdk";
 import { z } from "zod";
 import type { Plan, VentureInput } from "./types";
@@ -48,8 +49,8 @@ export function withoutInventedNumbers(text: string, source: string): string {
 }
 
 /** Asks the AI for the written part of the proposal. Throws if no usable plan comes back. */
-export async function generatePlan(venture: VentureInput): Promise<Plan> {
-  const client = new Groq({ timeout: 40_000, maxRetries: 0 });
+async function generateLivePlan(venture: VentureInput): Promise<Plan> {
+  const client = new Groq({ timeout: 15_000, maxRetries: 0 });
   const facts = founderText(venture);
 
   const response = await client.chat.completions.create({
@@ -89,4 +90,38 @@ export async function generatePlan(venture: VentureInput): Promise<Plan> {
     risks: risks.map(clean).filter(Boolean),
     nextSteps: nextSteps.map(clean).filter(Boolean),
   };
+}
+
+
+/** Generate a live plan, falling back to a matching demo plan. */
+export async function generatePlan(
+  venture: VentureInput,
+): Promise<Plan> {
+  try {
+    const plan = await generateLivePlan(venture);
+
+    // Treat incomplete AI responses as failures.
+    if (
+      !plan.targetCustomer.trim() ||
+      plan.risks.length === 0 ||
+      plan.nextSteps.length === 0
+    ) {
+      throw new Error("The AI returned an incomplete plan.");
+    }
+
+    return plan;
+  } catch (error) {
+    const backup = getBackupPlan(venture);
+
+    if (backup) {
+      console.warn(
+        "Live AI unavailable. Using a saved demo plan.",
+      );
+
+      return backup;
+    }
+
+    // Never give an unrelated saved plan to another business.
+    throw error;
+  }
 }
