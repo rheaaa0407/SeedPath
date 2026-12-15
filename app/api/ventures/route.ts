@@ -2,6 +2,7 @@ import { generatePlan } from "@/lib/ai";
 import { getViewer } from "@/lib/auth";
 import { forecastAll } from "@/lib/forecast";
 import { fundingScore, riskLevel } from "@/lib/funding";
+import { impactScore } from "@/lib/impact";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { fieldErrors, ventureSchema } from "@/lib/validation";
@@ -49,6 +50,7 @@ export async function POST(request: Request) {
       forecasts,
       funding: fundingScore(venture, forecasts, plan),
       riskLevel: riskLevel(forecasts.normal, forecasts.worst),
+      impactScore: impactScore(venture, forecasts).score,
     });
   } catch (error) {
     console.error("Could not save the venture:", error);
