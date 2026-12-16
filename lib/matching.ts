@@ -33,6 +33,7 @@ export function matchScore(
   // 3. Risk tolerance (20 points)
   const riskMatch =
     RISK_ORDER[risk] <= RISK_ORDER[preferences.maxRisk];
+  const riskName = risk[0].toUpperCase() + risk.slice(1);
 
   // 4. Social impact focus (20 points)
   const impact = impactScore(venture, forecasts);
@@ -69,8 +70,8 @@ export function matchScore(
       passed: riskMatch,
       points: riskMatch ? 20 : 0,
       reason: riskMatch
-        ? `${risk} risk is within your risk tolerance.`
-        : `${risk} risk exceeds your ${preferences.maxRisk} risk limit.`,
+        ? `${riskName} risk is within your risk tolerance.`
+        : `${riskName} risk exceeds your ${preferences.maxRisk} risk limit.`,
     },
     {
       label: "Impact focus",

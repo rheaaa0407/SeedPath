@@ -25,14 +25,14 @@ async function VentureDetails({
   const { id } = await params;
   const supabase = await createClient();
 
-  const [saved, preferences, status] =
-    await Promise.all([
-      getSavedVenture(supabase, id),
-      getPreferences(supabase, viewer.id),
-      getMatchStatus(supabase, viewer.id, id),
-    ]);
-
+  // Check the venture first: a mistyped id would make the status lookup fail.
+  const saved = await getSavedVenture(supabase, id);
   if (!saved) notFound();
+
+  const [preferences, status] = await Promise.all([
+    getPreferences(supabase, viewer.id),
+    getMatchStatus(supabase, viewer.id, id),
+  ]);
 
   const match = preferences
     ? matchScore(

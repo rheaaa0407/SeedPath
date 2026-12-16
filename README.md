@@ -330,6 +330,33 @@ The original example and saved business plan are available in [examples/baker.js
 7. Mark the venture as Reviewing, Shortlisted or Declined.
 8. Download its PDF investment summary.
 
+## Demo Steps
+
+About five minutes. Use two browser windows, one of them private, so the founder and the investor can stay logged in together.
+
+**Before you start**
+
+1. Open the Supabase dashboard the day before. Free projects pause after about a week without activity.
+2. Run through every step once on the live site.
+3. Log in as `seedpath-demo-investor@example.com` in the private window. The password is the `DEMO_INVESTOR_PASSWORD` used when the data was seeded.
+
+**Founder (window 1)**
+
+1. Create a founder account.
+2. Select **Fill in the baker example**, then **Create my proposal**.
+3. Show the funding score of 100, the impact score of 100, breakeven in month 3 and low risk.
+4. Point out the best, normal and worst sales lines on the chart. Explain that our code calculates every number and the AI only writes the plan.
+
+**Investor (window 2)**
+
+1. Refresh the dashboard. The new bakery appears with its three scores.
+2. Filter by sector, then raise the minimum match score.
+3. Compare **Community Tailoring** with **FreshStart Juice Stall**, the weak example, and show the match reasons.
+4. Open a venture, mark it **Shortlisted**, and go back to see the label on its card.
+5. Download the PDF summary.
+
+If the AI is slow, the baker example uses its saved plan after 15 seconds, so the demo still works.
+
 ## Project Structure
 
 ```text
