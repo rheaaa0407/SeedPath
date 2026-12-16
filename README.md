@@ -401,7 +401,6 @@ SeedPath/
 │   └── schema.sql
 ├── proxy.ts
 ├── .env.example
-├── CLAUDE.md
 ├── HANDOVER.md
 └── README.md
 ```
@@ -507,7 +506,6 @@ Remaining milestones:
 
 ## Project Documentation
 
-- [CLAUDE.md](CLAUDE.md) — Project specification and task list
 - [HANDOVER.md](HANDOVER.md) — Original development handover
 - [Database Schema](supabase/schema.sql) — Tables and access-control policies
 

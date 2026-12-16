@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { forecast, forecastAll } from "./forecast";
 
-// The test case from CLAUDE.md, in cents.
+// The required test case from the project spec, in cents.
 const baker = {
   startupCost: 200_000,
   price: 2_000,
@@ -13,7 +13,7 @@ const baker = {
 };
 
 describe("forecast", () => {
-  it("matches the CLAUDE.md test case", () => {
+  it("matches the required test case", () => {
     const { best, normal, worst } = forecastAll(baker);
     expect(best.breakevenMonth).toBe(2);
     expect(normal.breakevenMonth).toBe(3);

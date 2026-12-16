@@ -2,7 +2,7 @@
 
 The entrepreneur side (tasks 1 to 11) is built. A founder can sign up, fill in the form, and get a written plan, a 12-month forecast, a funding score and tips. It has been run with the real database and AI.
 
-Your part is everything the investor sees, plus the sample data, the deployment and the demo steps. The scoring rules are in [CLAUDE.md](CLAUDE.md). If this guide and CLAUDE.md ever disagree, follow CLAUDE.md.
+Your part is everything the investor sees, plus the sample data, the deployment and the demo steps. The scoring rules are in the [README](README.md#scoring-system).
 
 ## 1. Set up (about 15 minutes)
 
@@ -114,7 +114,6 @@ Supabase pauses free projects after about a week without activity. Open the dash
 - **Use `lib/supabase/server.ts` by default.** It follows the database access rules. `admin.ts` skips them, so use it only to save results.
 - **Next.js 16 is newer than most tutorials.** Its own guides are in `node_modules/next/dist/docs/`.
 - **If you change the database,** update `supabase/schema.sql` too.
-- **Commit messages and pull requests** name only the human author. The full rule is in CLAUDE.md.
 
 ## 4. Working together
 
@@ -130,4 +129,4 @@ npm run lint && npm run typecheck && npm test && npm run build
 - Email confirmation is off so demo accounts work straight away. Turn it on for real users.
 - The AI can still invent small details that aren't numbers. Read a plan before showing it.
 - A founder can't edit or delete a saved proposal.
-- "Costs filled in" passes when there is a startup cost and at least one running cost. CLAUDE.md doesn't define it, so this was our choice.
+- "Costs filled in" passes when there is a startup cost and at least one running cost. The original spec didn't define it, so this was our choice.
